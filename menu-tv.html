@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Paulino - Menu Digital Açougue (TV)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,800;0,900;1,800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandRed: '#D32F2F',
+            brandDarkRed: '#8E0000',
+            brandYellow: '#FFC107',
+            brandLightYellow: '#FFF59D',
+            brandDark: '#121212',
+            woodDark: '#2C1B14'
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+            display: ['Teko', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .bg-wood {
+      background:
+        linear-gradient(rgba(18,18,18,.84), rgba(18,18,18,.9)),
+        repeating-linear-gradient(90deg, #2C1B14 0px, #3a2318 90px, #2C1B14 180px, #33200f 260px),
+        #2C1B14;
+    }
+    .bg-modern-dark { background: radial-gradient(circle at center, #232328 0%, #0c0c0e 100%); }
+    .bg-crimson { background: linear-gradient(135deg, #5c0606 0%, #1a0202 100%); }
+
+    .price-glow { text-shadow: 0 0 12px rgba(255, 193, 7, 0.4); }
+    .title-shadow { text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.8); }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1f2937; }
+    ::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    .badge-pulse { animation: pulseGlow 1.8s infinite ease-in-out; }
+
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide { animation: fadeSlide .5s ease both; }
+  </style>
+</head>
+<body class="bg-wood text-white font-sans antialiased min-h-screen flex flex-col overflow-x-hidden select-none" id="appBody">
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="bg-gradient-to-r from-brandDarkRed via-brandRed to-brandDarkRed border-b-4 border-brandYellow shadow-2xl px-6 py-3 flex justify-between items-center z-20">
+    <div class="flex items-center gap-4">
+      <div class="bg-white p-2 rounded-xl shadow-md border-2 border-brandYellow flex items-center justify-center">
+        <i class="fa-solid fa-drumstick-bite text-brandRed text-3xl"></i>
+      </div>
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-wider text-white title-shadow uppercase font-sans flex items-center gap-2">
+          <span id="storeNameTitle">MERCADO <span class="text-brandYellow">PAULINO</span></span>
+        </h1>
+        <p class="text-xs md:text-sm text-yellow-200 font-semibold tracking-widest uppercase flex items-center gap-2">
+          <i class="fa-solid fa-certificate text-brandYellow"></i> Açougue & Casa de Carnes • Qualidade Garantida
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <div class="hidden lg:flex items-center gap-2 bg-black/40 px-4 py-2 rounded-lg border border-red-500/30">
+        <span id="currentCategoryBadge" class="text-brandYellow font-bold uppercase tracking-wider text-sm flex items-center gap-2">
+          <i class="fa-solid fa-border-all"></i> TODOS OS CORTES
+        </span>
+      </div>
+
+      <div class="text-right">
+        <div id="clockTime" class="text-3xl font-black font-display text-brandYellow tracking-wider leading-none">00:00:00</div>
+        <div id="clockDate" class="text-xs font-medium text-gray-300 uppercase tracking-widest">--</div>
+      </div>
+
+      <a href="admin.html" target="_blank" title="Abrir Painel Administrativo" class="bg-black/50 hover:bg-black/80 text-yellow-400 p-3 rounded-full border border-yellow-500/40 transition hover:scale-110 active:scale-95 shadow-lg flex items-center justify-center">
+        <i class="fa-solid fa-gear text-xl"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= MAIN TV CONTENT ================= -->
+  <main class="flex-1 p-4 md:p-6 flex gap-5 max-w-[1920px] mx-auto w-full">
+
+    <!-- LEFT: category nav + products grid -->
+    <section class="flex-1 flex flex-col min-w-0">
+      <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-4" id="categoryNav"></div>
+      <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 md:gap-5 flex-1 items-stretch content-start overflow-y-auto pr-1">
+        <!-- Cards -->
+      </div>
+    </section>
+
+    <!-- RIGHT: QUADRO DE OFERTAS EM VÍDEO -->
+    <aside id="offerBoard" class="hidden xl:flex w-[360px] 2xl:w-[430px] shrink-0 flex-col gap-3">
+      <div class="bg-gradient-to-r from-brandDarkRed to-brandRed border-2 border-brandYellow rounded-2xl px-4 py-2.5 shadow-2xl flex items-center justify-between">
+        <h2 class="font-display text-3xl tracking-wide uppercase text-brandYellow flex items-center gap-2 title-shadow">
+          <i class="fa-solid fa-fire"></i> <span id="offerBoardTitle">Ofertas da Semana</span>
+        </h2>
+        <span class="bg-black/50 text-white text-[10px] font-black uppercase px-2 py-1 rounded-md border border-yellow-400/40 badge-pulse flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-ping inline-block"></span> AO VIVO
+        </span>
+      </div>
+
+      <!-- VÍDEO -->
+      <div id="videoWrapper" class="relative rounded-2xl overflow-hidden border-2 border-brandYellow shadow-2xl bg-black aspect-video">
+        <iframe id="offerVideoFrame" class="absolute inset-0 w-full h-full" src="" title="Vídeo de Ofertas"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="absolute top-2 left-2 bg-brandRed/90 text-white text-[10px] font-black uppercase px-2 py-0.5 rounded border border-yellow-300/50 flex items-center gap-1.5">
+          <i class="fa-solid fa-play text-[8px]"></i> PROMO TV
+        </div>
+      </div>
+
+      <!-- DESTAQUE ROTATIVO DA OFERTA -->
+      <div id="offerHighlight" class="fade-slide bg-gradient-to-b from-gray-900/95 to-black/95 border-2 border-brandYellow rounded-2xl p-4 shadow-2xl flex-1 flex flex-col items-center justify-center text-center min-h-[220px]">
+        <!-- preenchido via JS -->
+      </div>
+
+      <!-- MINI LISTA DE OFERTAS -->
+      <div id="offerMiniList" class="grid grid-cols-2 gap-2">
+        <!-- chips -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ================= FOOTER TICKER ================= -->
+  <footer class="bg-black/90 border-t-2 border-brandRed text-white py-2.5 px-4 flex items-center overflow-hidden relative z-20 shadow-2xl">
+    <div class="bg-brandRed text-brandYellow font-extrabold uppercase px-3 py-1 rounded text-xs md:text-sm tracking-wider flex items-center gap-2 whitespace-nowrap z-10 shadow">
+      <i class="fa-solid fa-bullhorn text-brandYellow"></i> AVISO
+    </div>
+    <div class="overflow-hidden w-full ml-4 text-sm md:text-lg font-medium text-gray-200">
+      <div id="tickerText" class="animate-marquee font-semibold tracking-wide"></div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===================== ESTADO COMPARTILHADO COM admin.html ===================== */
+    const LS_PRODUCTS = 'paulino_products_v2';
+    const LS_CONFIG   = 'paulino_config_v2';
+
+    const defaultProducts = [
+      // BOVINOS
+      { id: 1,  name: 'PICANHA', category: 'Bovino', unit: 'KG', price: 95.99, oldPrice: 109.99, isOffer: true,  isAvailable: true, image: 'https://sspark.genspark.ai/i/MbvVkRKZMq1GJkKa?width=800' },
+      { id: 2,  name: 'ALCATRA', category: 'Bovino', unit: 'KG', price: 59.90, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/u0be6juLxiKMFIF8?width=800' },
+      { id: 3,  name: 'ALCATRA C/ MAMINHA', category: 'Bovino', unit: 'KG', price: 61.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 4,  name: 'CONTRA FILÉ', category: 'Bovino', unit: 'KG', price: 64.99, oldPrice: 74.99, isOffer: true, isAvailable: true, image: 'https://sspark.genspark.ai/i/cnkYWTbZozY5hqwx?width=800' },
+      { id: 5,  name: 'FILÉ MIGNON', category: 'Bovino', unit: 'KG', price: 84.00, oldPrice: 94.90, isOffer: true, isAvailable: true, image: 'https://sspark.genspark.ai/i/EOPoEqgj87J0kECw?width=800' },
+      { id: 6,  name: 'MAMINHA', category: 'Bovino', unit: 'KG', price: 58.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 7,  name: 'FRALDINHA', category: 'Bovino', unit: 'KG', price: 54.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 8,  name: 'CUPIM MEXICANO', category: 'Bovino', unit: 'KG', price: 79.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 9,  name: 'CARNE MOÍDA', category: 'Bovino', unit: 'KG', price: 32.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 10, name: 'COSTELA MINGA', category: 'Bovino', unit: 'KG', price: 28.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/6XU0kWIzBiuxtc8c?width=800' },
+      { id: 11, name: 'COSTELA RIPA', category: 'Bovino', unit: 'KG', price: 28.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/HOoGUTmtV0CcaSfY?width=800' },
+      { id: 12, name: 'ACÉM P/ PANELA', category: 'Bovino', unit: 'KG', price: 26.99, oldPrice: 32.90, isOffer: true, isAvailable: true, image: '' },
+      { id: 13, name: 'ACÉM S/ OSSO PESCOÇO', category: 'Bovino', unit: 'KG', price: 32.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 14, name: 'CAPA DE CONTRA FILÉ', category: 'Bovino', unit: 'KG', price: 45.00, isOffer: false, isAvailable: true, image: '' },
+      { id: 15, name: 'COXÃO MOLE', category: 'Bovino', unit: 'KG', price: 45.99, oldPrice: 52.99, isOffer: true, isAvailable: true, image: 'https://sspark.genspark.ai/i/H31PjPZHRxoHpPTA?width=800' },
+      { id: 16, name: 'COXÃO DURO', category: 'Bovino', unit: 'KG', price: 40.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 17, name: 'PATINHO', category: 'Bovino', unit: 'KG', price: 45.99, oldPrice: 52.99, isOffer: true, isAvailable: true, image: 'https://sspark.genspark.ai/i/yGVUO26EgMzgfZaO?width=800' },
+      { id: 18, name: 'MÚSCULO', category: 'Bovino', unit: 'KG', price: 32.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 19, name: 'PONTA DE PEITO S/ OSSO', category: 'Bovino', unit: 'KG', price: 38.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 20, name: 'PONTA DE PEITO C/ OSSO', category: 'Bovino', unit: 'KG', price: 27.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 21, name: 'PALETA C/ OSSO', category: 'Bovino', unit: 'KG', price: 29.99, oldPrice: 34.99, isOffer: true, isAvailable: true, image: '' },
+      { id: 22, name: 'BISTECA DA PALETA', category: 'Bovino', unit: 'KG', price: 38.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 23, name: 'MIOLO DA PALETA', category: 'Bovino', unit: 'KG', price: 42.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 24, name: 'MIOLO DO ACÉM', category: 'Bovino', unit: 'KG', price: 41.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 25, name: 'BISTECA BOVINA', category: 'Bovino', unit: 'KG', price: 38.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 26, name: 'CHAMBARIL BOVINO', category: 'Bovino', unit: 'KG', price: 26.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 27, name: 'RABADA', category: 'Bovino', unit: 'KG', price: 36.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 28, name: 'MOCOTÓ', category: 'Bovino', unit: 'KG', price: 15.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 29, name: 'FÍGADO BOVINO', category: 'Bovino', unit: 'KG', price: 17.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 30, name: 'CORAÇÃO BOVINO', category: 'Bovino', unit: 'KG', price: 18.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 31, name: 'DOBRADINHA FATIADA', category: 'Bovino', unit: 'KG', price: 22.99, isOffer: false, isAvailable: true, image: '' },
+      // SUÍNOS
+      { id: 32, name: 'BISTECA SUÍNA', category: 'Suíno', unit: 'KG', price: 23.00, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/ialyoyYwt631YYCi?width=800' },
+      { id: 33, name: 'COSTELA SUÍNA C/ PELE', category: 'Suíno', unit: 'KG', price: 25.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 34, name: 'COSTELA SUÍNA S/ PELE', category: 'Suíno', unit: 'KG', price: 31.49, isOffer: false, isAvailable: true, image: '' },
+      { id: 35, name: 'PANCETA SUÍNA', category: 'Suíno', unit: 'KG', price: 28.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/FYaOY8NHzolf8s20?width=800' },
+      { id: 36, name: 'PALETA SUÍNA', category: 'Suíno', unit: 'KG', price: 22.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 37, name: 'PERNIL SUÍNO', category: 'Suíno', unit: 'KG', price: 22.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 38, name: 'PÉ DE PORCO', category: 'Suíno', unit: 'KG', price: 18.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 39, name: 'BACON TABLETE', category: 'Suíno', unit: 'KG', price: 64.00, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/s4e5bMoTio1BJVch?width=800' },
+      // FRANGO & AVES
+      { id: 40, name: 'FRANGO TEMPERADO', category: 'Frango/Aves', unit: 'KG', price: 14.99, oldPrice: 17.99, isOffer: true, isAvailable: true, image: 'https://sspark.genspark.ai/i/Y9DlX7M4oBcpxMJ1?width=800' },
+      { id: 41, name: 'COXA E SOBRECOXA', category: 'Frango/Aves', unit: 'KG', price: 14.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/WUAvVXIL77ZDv1yQ?width=800' },
+      { id: 42, name: 'COXA E SOBRECOXA TEMPERADA', category: 'Frango/Aves', unit: 'KG', price: 16.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/KKnfANquNa1wcVeu?width=800' },
+      { id: 43, name: 'COXINHA DA ASA TEMPERADA', category: 'Frango/Aves', unit: 'KG', price: 19.99, oldPrice: 24.99, isOffer: true, isAvailable: true, image: '' },
+      { id: 44, name: 'MEIO DA ASA TEMPERADA', category: 'Frango/Aves', unit: 'KG', price: 24.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 45, name: 'ASINHA DE FRANGO TEMPERADA', category: 'Frango/Aves', unit: 'KG', price: 22.99, isOffer: false, isAvailable: true, image: '' },
+      // LINGUIÇAS & EMBUTIDOS
+      { id: 46, name: 'LINGUIÇA CASEIRA', category: 'Linguiças', unit: 'KG', price: 35.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/UJWSXNQhYJdVuLKs?width=800' },
+      { id: 47, name: 'LINGUIÇA CASEIRA APIMENTADA', category: 'Linguiças', unit: 'KG', price: 33.00, isOffer: false, isAvailable: true, image: '' },
+      { id: 48, name: 'LINGUIÇA FINA SUÍNA APIMENTADA', category: 'Linguiças', unit: 'KG', price: 29.99, isOffer: false, isAvailable: true, image: '' },
+      { id: 49, name: 'LINGUIÇA TOSCANA', category: 'Linguiças', unit: 'KG', price: 23.99, oldPrice: 27.99, isOffer: true, isAvailable: true, image: 'https://sspark.genspark.ai/i/KawagQ3KDXaD6QpL?width=800' },
+      { id: 50, name: 'LINGUIÇA CALABRESA', category: 'Linguiças', unit: 'KG', price: 29.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/0MUSYQICn7oIYtor?width=800' },
+      { id: 51, name: 'SALSICHA', category: 'Linguiças', unit: 'KG', price: 16.99, isOffer: false, isAvailable: true, image: 'https://sspark.genspark.ai/i/QQBY1P1l6X1gvHJ8?width=800' }
+    ];
+
+    const defaultConfig = {
+      storeName: 'MERCADO PAULINO',
+      tickerText: '🔥 OFERTAS ESPECIAIS DE CHURRASCO NO MERCADO PAULINO! CARNES FRESCAS TODOS OS DIAS • ACEITAMOS CARTÕES DE CRÉDITO, DÉBITO E PIX • FAÇA SEU PEDIDO NO BALCÃO!',
+      theme: 'wood',
+      autoRotate: 'off',
+      showOfferBoard: true,
+      offerBoardTitle: 'Ofertas da Semana',
+      videoSeconds: 45,
+      videos: [
+        'https://www.youtube.com/watch?v=tJRZz-hp2nU',
+        'https://www.youtube.com/watch?v=KgoqcbuZEBg',
+        'https://www.youtube.com/watch?v=NadXYvX5gsY',
+        'https://www.youtube.com/watch?v=grQ3RlLwzcE'
+      ]
+    };
+
+    let products, config;
+    function loadState() {
+      try { products = JSON.parse(localStorage.getItem(LS_PRODUCTS)) || JSON.parse(JSON.stringify(defaultProducts)); }
+      catch(e) { products = JSON.parse(JSON.stringify(defaultProducts)); }
+      try { config = Object.assign({}, defaultConfig, JSON.parse(localStorage.getItem(LS_CONFIG)) || {}); }
+      catch(e) { config = JSON.parse(JSON.stringify(defaultConfig)); }
+    }
+
+    let selectedCategory = 'ALL';
+    let autoRotateInterval = null;
+    let offerHighlightIdx = 0;
+    let videoIdx = 0;
+
+    function getCategoryIcon(category) {
+      switch (category) {
+        case 'Bovino': return 'fa-cow';
+        case 'Suíno': return 'fa-piggy-bank';
+        case 'Frango/Aves': return 'fa-drumstick-bite';
+        case 'Linguiças': return 'fa-hotdog';
+        default: return 'fa-utensils';
+      }
+    }
+
+    function fmtPrice(p) {
+      const i = Math.floor(p);
+      const d = (p % 1).toFixed(2).substring(2);
+      return { i, d };
+    }
+
+    /* ===================== RELÓGIO ===================== */
+    function startClock() {
+      const update = () => {
+        const now = new Date();
+        document.getElementById('clockTime').textContent = now.toLocaleTimeString('pt-BR');
+        const options = { weekday: 'short', day: '2-digit', month: 'short' };
+        document.getElementById('clockDate').textContent = now.toLocaleDateString('pt-BR', options);
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    /* ===================== CONFIG / TEMA ===================== */
+    function applyConfig() {
+      const appBody = document.getElementById('appBody');
+      appBody.className = `text-white font-sans antialiased min-h-screen flex flex-col overflow-x-hidden select-none bg-${config.theme}`;
+      document.getElementById('tickerText').textContent = config.tickerText;
+      const nm = config.storeName || 'MERCADO PAULINO';
+      const parts = nm.trim().split(' ');
+      const last = parts.length > 1 ? parts.pop() : '';
+      document.getElementById('storeNameTitle').innerHTML =
+        last ? `${parts.join(' ')} <span class="text-brandYellow">${last}</span>` : nm;
+
+      const board = document.getElementById('offerBoard');
+      if (config.showOfferBoard === false) board.classList.add('hidden');
+      else board.classList.remove('hidden');
+      document.getElementById('offerBoardTitle').textContent = config.offerBoardTitle || 'Ofertas da Semana';
+    }
+
+    /* ===================== NAVEGAÇÃO ===================== */
+    function renderCategoryNav() {
+      const categories = ['ALL', 'OFERTA', 'Bovino', 'Suíno', 'Frango/Aves', 'Linguiças'];
+      const navContainer = document.getElementById('categoryNav');
+
+      navContainer.innerHTML = categories.map(cat => {
+        const isActive = selectedCategory === cat;
+        let label = cat, icon = 'fa-border-all';
+        if (cat === 'ALL') { label = 'TODOS OS CORTES'; icon = 'fa-layer-group'; }
+        else if (cat === 'OFERTA') { label = '🔥 SÓ OFERTAS'; icon = 'fa-fire'; }
+        else if (cat === 'Bovino') { label = 'BOVINOS'; icon = 'fa-cow'; }
+        else if (cat === 'Suíno') { label = 'SUÍNOS'; icon = 'fa-piggy-bank'; }
+        else if (cat === 'Frango/Aves') { label = 'FRANGO & AVES'; icon = 'fa-drumstick-bite'; }
+        else if (cat === 'Linguiças') { label = 'LINGUIÇAS'; icon = 'fa-hotdog'; }
+
+        const activeClasses = isActive
+          ? 'bg-brandYellow text-black font-extrabold shadow-lg scale-105 border-yellow-300'
+          : 'bg-black/60 text-gray-200 hover:bg-black/80 font-bold border-red-900/50';
+
+        return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs md:text-sm border-2 transition flex items-center gap-2 tracking-wider ${activeClasses}">
+            <i class="fa-solid ${icon}"></i> ${label}
+          </button>`;
+      }).join('');
+
+      const catBadge = document.getElementById('currentCategoryBadge');
+      if (selectedCategory === 'ALL') catBadge.innerHTML = `<i class="fa-solid fa-border-all"></i> TODOS OS CORTES`;
+      else if (selectedCategory === 'OFERTA') catBadge.innerHTML = `<i class="fa-solid fa-fire text-yellow-400"></i> Destaques em Oferta`;
+      else catBadge.innerHTML = `<i class="fa-solid fa-utensils"></i> ${selectedCategory.toUpperCase()}`;
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryNav();
+      renderProductsGrid();
+    }
+
+    /* ===================== GRADE DE PRODUTOS ===================== */
+    function renderProductsGrid() {
+      const grid = document.getElementById('productsGrid');
+      let filtered = products.filter(p => p.isAvailable);
+
+      if (selectedCategory === 'OFERTA') filtered = filtered.filter(p => p.isOffer);
+      else if (selectedCategory !== 'ALL') filtered = filtered.filter(p => p.category === selectedCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-20 text-center text-gray-400">
+            <i class="fa-solid fa-store-slash text-6xl mb-3 text-red-500/50"></i>
+            <h3 class="text-2xl font-bold">Nenhum corte disponível nesta categoria no momento.</h3>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const { i, d } = fmtPrice(item.price);
+        const oldPriceHtml = item.isOffer && item.oldPrice
+          ? `<span class="text-xs md:text-sm text-gray-500 line-through mr-2">R$ ${item.oldPrice.toFixed(2).replace('.', ',')}</span>` : '';
+
+        return `
+          <div class="relative bg-gradient-to-b from-gray-900/90 via-black/90 to-gray-950/95 border-2 ${item.isOffer ? 'border-brandYellow shadow-yellow-500/20' : 'border-red-900/60'} rounded-2xl p-3 flex flex-col justify-between shadow-2xl transition hover:border-yellow-400 overflow-hidden group">
+
+            ${item.isOffer ? `
+              <div class="absolute top-0 right-0 bg-gradient-to-l from-brandRed to-yellow-600 text-white font-black text-xs px-3 py-1 rounded-bl-xl shadow-md border-b border-l border-yellow-300 flex items-center gap-1 badge-pulse z-10">
+                <i class="fa-solid fa-fire text-brandYellow"></i> OFERTA
+              </div>` : ''}
+
+            <div>
+              <div class="flex items-center gap-2 text-xs text-yellow-400 font-bold uppercase mb-1 tracking-wider opacity-80">
+                <i class="fa-solid ${getCategoryIcon(item.category)}"></i> ${item.category}
+              </div>
+              <h3 class="text-base md:text-lg font-extrabold text-white leading-snug tracking-wide uppercase group-hover:text-brandYellow transition">${item.name}</h3>
+            </div>
+
+            <div class="my-2 flex justify-center items-center h-28 md:h-32 bg-black/40 rounded-xl border border-gray-800/80 overflow-hidden relative">
+              ${item.image
+                ? `<img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=&quot;fa-solid ${getCategoryIcon(item.category)} text-5xl text-gray-700/60&quot;></i>';">`
+                : `<i class="fa-solid ${getCategoryIcon(item.category)} text-5xl text-gray-700/60 group-hover:text-brandRed/40 transition"></i>`}
+            </div>
+
+            <div class="bg-black/80 rounded-xl p-2 border border-yellow-500/30 flex items-baseline justify-between shadow-inner">
+              <span class="text-[10px] md:text-xs font-extrabold text-gray-400 tracking-wider uppercase">POR ${item.unit}</span>
+              <div class="text-right">
+                ${oldPriceHtml ? `<div class="text-right">${oldPriceHtml}</div>` : ''}
+                <div class="flex items-baseline text-brandYellow font-display price-glow">
+                  <span class="text-base font-bold mr-1 text-yellow-200">R$</span>
+                  <span class="text-3xl md:text-4xl font-black leading-none">${i}</span>
+                  <span class="text-lg md:text-xl font-bold">,${d}</span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ===================== QUADRO DE OFERTAS EM VÍDEO ===================== */
+    function extractVideoId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url.trim()) ? url.trim() : null);
+    }
+
+    function currentOffers() {
+      return products.filter(p => p.isOffer && p.isAvailable);
+    }
+
+    function renderOfferVideo() {
+      const frame = document.getElementById('offerVideoFrame');
+      const ids = (config.videos || []).map(extractVideoId).filter(Boolean);
+      if (ids.length === 0) {
+        frame.src = '';
+        document.getElementById('videoWrapper').innerHTML =
+          `<div class="absolute inset-0 flex flex-col items-center justify-center text-gray-500 gap-2"><i class="fa-solid fa-video-slash text-4xl"></i><span class="text-xs uppercase tracking-widest">Nenhum vídeo cadastrado</span></div>`;
+        return;
+      }
+      videoIdx = videoIdx % ids.length;
+      const vid = ids[videoIdx];
+      frame.src = `https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=${vid}`;
+    }
+
+    function rotateVideo() {
+      const ids = (config.videos || []).map(extractVideoId).filter(Boolean);
+      if (ids.length <= 1) return;
+      videoIdx = (videoIdx + 1) % ids.length;
+      renderOfferVideo();
+    }
+
+    function renderOfferHighlight() {
+      const offers = currentOffers();
+      const box = document.getElementById('offerHighlight');
+      if (offers.length === 0) {
+        box.innerHTML = `<i class="fa-solid fa-tags text-4xl text-gray-600 mb-3"></i>
+          <p class="text-gray-500 font-bold uppercase text-sm tracking-widest">Nenhuma oferta ativa</p>`;
+        return;
+      }
+      const item = offers[offerHighlightIdx % offers.length];
+      const { i, d } = fmtPrice(item.price);
+      box.innerHTML = `
+        <div class="fade-slide w-full flex flex-col items-center gap-2">
+          <div class="text-[10px] font-black uppercase tracking-[0.3em] text-brandYellow flex items-center gap-2">
+            <i class="fa-solid fa-fire"></i> Oferta do Momento <i class="fa-solid fa-fire"></i>
+          </div>
+          <div class="w-full h-32 rounded-xl overflow-hidden border border-yellow-500/40 bg-black/50 flex items-center justify-center">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+              : `<i class="fa-solid ${getCategoryIcon(item.category)} text-5xl text-gray-600"></i>`}
+          </div>
+          <h3 class="text-xl font-black uppercase text-white leading-tight">${item.name}</h3>
+          <div class="flex items-baseline gap-2">
+            ${item.oldPrice ? `<span class="text-sm text-gray-500 line-through">R$ ${item.oldPrice.toFixed(2).replace('.', ',')}</span>` : ''}
+            <div class="flex items-baseline text-brandYellow font-display price-glow">
+              <span class="text-lg font-bold text-yellow-200">R$</span>
+              <span class="text-5xl font-black leading-none">${i}</span>
+              <span class="text-2xl font-bold">,${d}</span>
+              <span class="text-xs text-gray-400 font-sans font-bold ml-1">/${item.unit}</span>
+            </div>
+          </div>
+          <div class="text-[10px] text-gray-500 uppercase tracking-widest">${offers.length} oferta(s) no quadro</div>
+        </div>`;
+      offerHighlightIdx++;
+    }
+
+    function renderOfferMiniList() {
+      const offers = currentOffers().slice(0, 6);
+      const list = document.getElementById('offerMiniList');
+      if (offers.length === 0) { list.innerHTML = ''; return; }
+      list.innerHTML = offers.map(o => `
+        <div class="bg-black/70 border border-yellow-500/30 rounded-lg px-2 py-1.5 flex items-center justify-between gap-1 overflow-hidden">
+          <span class="text-[10px] md:text-xs font-bold uppercase text-gray-200 truncate">${o.name}</span>
+          <span class="text-xs md:text-sm font-black text-brandYellow whitespace-nowrap">R$ ${o.price.toFixed(2).replace('.', ',')}</span>
+        </div>`).join('');
+    }
+
+    /* ===================== ROTAÇÃO AUTOMÁTICA DE CATEGORIAS ===================== */
+    function setupAutoRotate() {
+      if (autoRotateInterval) clearInterval(autoRotateInterval);
+      if (!config.autoRotate || config.autoRotate === 'off') return;
+      const seconds = parseInt(config.autoRotate) * 1000;
+      const categories = ['ALL', 'Bovino', 'Suíno', 'Frango/Aves', 'Linguiças', 'OFERTA'];
+      let currentIndex = 0;
+      autoRotateInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % categories.length;
+        setCategory(categories[currentIndex]);
+      }, seconds);
+    }
+
+    /* ===================== SINCRONIZAÇÃO COM O PAINEL ADMIN ===================== */
+    function renderAll() {
+      applyConfig();
+      renderCategoryNav();
+      renderProductsGrid();
+      renderOfferVideo();
+      renderOfferHighlight();
+      renderOfferMiniList();
+      setupAutoRotate();
+    }
+
+    let bc = null;
+    try { bc = new BroadcastChannel('paulino_sync'); } catch(e) {}
+    if (bc) bc.onmessage = () => { loadState(); renderAll(); };
+    window.addEventListener('storage', (e) => {
+      if (e.key === LS_PRODUCTS || e.key === LS_CONFIG) { loadState(); renderAll(); }
+    });
+
+    /* ===================== INIT ===================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      startClock();
+      renderAll();
+      setInterval(renderOfferHighlight, 8000);   // gira destaque de oferta a cada 8s
+      setInterval(rotateVideo, (parseInt(config.videoSeconds) || 45) * 1000); // gira vídeo
+    });
+  </script>
+</body>
+</html>
